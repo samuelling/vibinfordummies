@@ -106,6 +106,17 @@ Each block is one message. Send it, look at what comes back, then go on.
 > Turn my keyboard into an instrument. Every key is a note, and the space bar is a cowbell.
 
 
+## Step 8: your own look
+
+> Before you build, ask me five questions about how this should look and feel. Then make three very different looks on one page, side by side, and let me pick.
+
+> Make it look like this photo: [paste a picture of a seed packet, an old game cabinet, your kid’s drawing]. Match its colours, its lettering and its texture. Nothing sleek.
+
+> This looks like every other website. List the generic parts, then replace each one with something stranger that belongs to this idea.
+
+> Save the look we landed on in CLAUDE.md: colours, fonts, textures, and what to avoid, so the next thing I make can start from it.
+
+
 ## Step 9: phones
 
 > Make this work well on a phone: touch instead of mouse, buttons big enough for thumbs, nothing cut off, and fast to load. Then tell me what you changed.

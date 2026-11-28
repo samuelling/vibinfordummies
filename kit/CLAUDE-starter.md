@@ -18,6 +18,11 @@
 - Keep it to plain web pages that open in a browser, unless I ask for something else. One file is best while it's small.
 - Comment the code in plain words, so I can open a file and roughly follow it.
 
+## My look
+- Don't use your default style (rounded cards, soft gradients, emoji icons, "sleek and modern"). Ask me what it should look and feel like, or show me a few very different options.
+- Colours, lettering and textures I like: FILL IN (or "ask me", or "match the photo I give you")
+- Things to avoid: FILL IN
+
 ## Git and GitHub
 - Save a checkpoint (commit) after each change that works, with a plain-words message.
 - Ask before pushing to GitHub. A public repo and its page can be seen by anyone.
