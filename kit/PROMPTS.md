@@ -11,7 +11,7 @@ Each block is one message. Send it, look at what comes back, then go on.
 
 ## Step 2: a first toy
 
-> Make me a single web page called blob.html: a purple jelly blob with googly eyes that follow my mouse. It wobbles when I poke it and makes a squeaky noise. Add sliders for wobble, number of eyes, size and squeak pitch. No libraries, just the one file. Then open it in my browser.
+> Make me a single web page called blob.html: a blue jelly blob with googly eyes that follow my mouse. It wobbles when I poke it and makes a squeaky noise. Add sliders for wobble, number of eyes, size and squeak pitch. No libraries, just the one file. Then open it in my browser.
 
 
 ## Step 2: change it

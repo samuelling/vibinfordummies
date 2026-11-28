@@ -1,15 +1,19 @@
-/* vibin: a riso pair in megaZINE's family. Grape and highlighter lime on warm paper
-   (megaZINE prints blue and fluoro pink; Invisible Hands, teal and flame). Tall poster capitals, taped clippings. */
+/* vibin' for dummies: deep space blue ink on pale sky, with blue-green, amber flame and
+   orange. Tall poster capitals, taped clippings, riso offsets. Palette: #8ecae6 sky,
+   #219ebc blue-green, #023047 deep space, #ffb703 amber, #fb8500 orange.
+   --grape is the accent for text (a deeper blue-green, readable on the paper); --teal is the
+   palette's blue-green for fills; --lime is amber, the highlight; --flame is orange. */
 :root {
-  --paper: #F3F0E8; --sheet: #FCFBF6; --toner: #17161C; --muted: #5C5A66; --rule: #D6D0C2;
-  --grape: #5B34D6; --lime: #B4E51A; --on-lime: #17161C; --pop: var(--lime);
+  --paper: #EAF5FA; --sheet: #F8FCFE; --toner: #023047; --muted: #3F6378; --rule: #C3E0EE;
+  --grape: #157892; --teal: #219EBC; --sky: #8ECAE6; --flame: #FB8500;
+  --lime: #FFB703; --on-lime: #023047; --pop: var(--lime);
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Spline Sans", "Helvetica Neue", Arial, sans-serif;
   --type: "Courier Prime", "Courier New", Courier, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #111016; --sheet: #191820; --toner: #ECEAE4; --muted: #A3A0AE; --rule: #2D2B38;
-    --grape: #A996FF; --lime: #C6F03A; --pop: #5B34D6; color-scheme: dark; }
+  :root { --paper: #011B28; --sheet: #032637; --toner: #EAF5FA; --muted: #93B8CA; --rule: #0F3B52;
+    --grape: #8ECAE6; --teal: #219EBC; --sky: #219EBC; --lime: #FFB703; --pop: #FB8500; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -20,7 +24,7 @@ body { margin: 0; background: var(--paper); color: var(--toner); font: 400 1.02r
 a { color: var(--grape); }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--grape); outline-offset: 2px; }
 code, kbd, pre { font-family: var(--type); }
-code { font-size: .95em; background: color-mix(in srgb, var(--grape) 11%, transparent); padding: 0 .25em; overflow-wrap: anywhere; }
+code { font-size: .95em; background: color-mix(in srgb, var(--sky) 38%, transparent); padding: 0 .25em; overflow-wrap: anywhere; }
 b, strong { font-weight: 600; }
 mark { background: color-mix(in srgb, var(--lime) 70%, transparent); color: inherit; padding: 0 .15em; }
 
@@ -34,7 +38,7 @@ mark { background: color-mix(in srgb, var(--lime) 70%, transparent); color: inhe
   font: 900 clamp(5rem, 25vw, 15rem)/.8 var(--display); letter-spacing: .01em; white-space: nowrap; }
 .logo .ink { position: relative; z-index: 1; display: block; }
 .logo .mis { position: absolute; left: 0; top: 0; color: var(--lime); transform: translate(.035em, .03em) rotate(-.5deg); transform-origin: left top; pointer-events: none; z-index: 0; }
-.logo .apos { color: var(--grape); }
+.logo .apos { color: var(--flame); }
 .logo .tag { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .1em .38em; margin-top: .3em;
   font: 900 clamp(1.5rem, 6.2vw, 3.6rem)/.95 var(--display); letter-spacing: .02em; }
 .logo .dum { text-shadow: 3px 3px 0 var(--pop); }
@@ -42,7 +46,7 @@ mark { background: color-mix(in srgb, var(--lime) 70%, transparent); color: inhe
 .logo i { font-style: normal; display: inline-block; animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--k) * -0.26s); }
 @keyframes bob { 0%, 100% { transform: translateY(.022em); } 50% { transform: translateY(-.022em); } }
 @media (prefers-reduced-motion: reduce) { .logo i { animation: none; } }
-.wave { display: block; width: min(100%, 720px); height: 34px; color: var(--grape); margin: 6px 0 14px; overflow: visible; }
+.wave { display: block; width: min(100%, 720px); height: 34px; color: var(--teal); margin: 6px 0 14px; overflow: visible; }
 .wave path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .wave .run { animation: slide 4s linear infinite; }
 @keyframes slide { to { transform: translateX(-80px); } }
@@ -81,7 +85,7 @@ mark { background: color-mix(in srgb, var(--lime) 70%, transparent); color: inhe
 @media (max-width: 560px) { .clip { transform: none; } }
 
 .analogy { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px 32px; }
-blockquote.say-it { margin: 0; padding: 16px 18px; border: 2px solid var(--grape); background: color-mix(in srgb, var(--grape) 8%, var(--paper)); box-shadow: 6px 6px 0 var(--lime); }
+blockquote.say-it { margin: 0; padding: 16px 18px; border: 2px solid var(--toner); background: color-mix(in srgb, var(--sky) 30%, var(--paper)); box-shadow: 6px 6px 0 var(--lime); }
 blockquote.say-it b:first-child { font: 900 1.5rem/1 var(--display); text-transform: uppercase; display: block; margin-bottom: 6px; }
 
 /* The short way */
@@ -96,12 +100,12 @@ blockquote.say-it b:first-child { font: 900 1.5rem/1 var(--display); text-transf
 .type::before { content: "You type this yourself"; color: var(--muted); }
 .say[data-label]::before, .type[data-label]::before { content: attr(data-label); }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-pre.prompt { font: 400 .95rem/1.5 var(--type); background: color-mix(in srgb, var(--grape) 8%, var(--sheet)); border: 1.5px dashed var(--grape); padding: 14px 14px 46px; }
-pre.code { background: #17161C; color: #F3F0E8; padding: 14px 14px 46px; font-size: .86rem; line-height: 1.5; }
+pre.prompt { font: 400 .95rem/1.5 var(--type); background: color-mix(in srgb, var(--sky) 20%, var(--sheet)); border: 1.5px dashed var(--grape); padding: 14px 14px 46px; }
+pre.code { background: #023047; color: #EAF5FA; padding: 14px 14px 46px; font-size: .86rem; line-height: 1.5; }
 pre.code .c { opacity: .6; }
 @media (prefers-color-scheme: dark) { pre.code { background: #000; } }
 .copy { position: absolute; right: 8px; bottom: 8px; font: 700 .72rem/1 var(--type); text-transform: uppercase; letter-spacing: .08em; background: var(--toner); color: var(--paper); border: 0; padding: 9px 11px; cursor: pointer; min-height: 32px; }
-.type .copy { background: #F3F0E8; color: #17161C; }
+.type .copy { background: #EAF5FA; color: #023047; }
 .copy:hover, .copy.did { background: var(--lime); color: var(--on-lime); }
 .then { font: 700 .74rem/1 var(--type); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 16px 0 0; }
 
@@ -143,7 +147,7 @@ pre.code .c { opacity: .6; }
 }
 .note { border-left: 4px solid var(--lime); padding: 9px 13px; background: color-mix(in srgb, var(--lime) 16%, transparent); margin: 14px 0; max-width: 70ch; }
 .note b:first-child { font: 700 .76rem/1 var(--type); letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 4px; }
-.warn { border-left-color: var(--grape); background: color-mix(in srgb, var(--grape) 9%, transparent); }
+.warn { border-left-color: var(--flame); background: color-mix(in srgb, var(--flame) 12%, transparent); }
 .have { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 18px 0 0; padding: 12px 14px; border: 2px dashed var(--toner); }
 .have p { margin: 0; flex: 1 1 260px; }
 .have b { font: 700 .76rem/1 var(--type); letter-spacing: .12em; text-transform: uppercase; color: var(--grape); display: block; margin-bottom: 3px; }
@@ -157,7 +161,7 @@ details > div { padding: 0 14px 12px; }
 .demo figcaption { background: var(--sheet); border-top: 2px solid var(--toner); padding: 8px 12px; font: 400 .82rem/1.4 var(--type); color: var(--muted); }
 figure { margin: 0; }
 .more { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.more li { padding: 9px 12px; border: 1.5px dashed var(--grape); background: color-mix(in srgb, var(--grape) 6%, var(--sheet)); font: 400 .93rem/1.45 var(--type); position: relative; padding-right: 76px; max-width: 74ch; }
+.more li { padding: 9px 12px; border: 1.5px dashed var(--grape); background: color-mix(in srgb, var(--sky) 16%, var(--sheet)); font: 400 .93rem/1.45 var(--type); position: relative; padding-right: 76px; max-width: 74ch; }
 .more .copy { bottom: auto; top: 50%; transform: translateY(-50%); }
 
 /* Lists of rules, words, files */
@@ -190,10 +194,11 @@ footer { border-top: 2px solid var(--toner); margin-top: 48px; padding-block: 18
 footer a { color: inherit; }
 
 /* ---- vibin' for dummies: the weird idea machine ---- */
-.slot { border: 2px solid var(--toner); background: var(--sheet); box-shadow: 8px 8px 0 var(--grape); padding: 18px; margin: 14px 0 22px; display: grid; gap: 14px; }
+.slot { border: 2px solid var(--toner); background: var(--sheet); box-shadow: 8px 8px 0 var(--teal); padding: 18px; margin: 14px 0 22px; display: grid; gap: 14px; }
 .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .reel { font: 900 clamp(1.05rem, 2.6vw, 1.5rem)/1.05 var(--display); text-transform: uppercase; background: var(--lime); color: var(--on-lime); padding: 16px 10px; min-height: 4.2em; display: flex; align-items: center; justify-content: center; text-align: center; border: 2px solid var(--toner); }
-.reel:nth-child(2) { background: var(--grape); color: var(--paper); }
+.reel:nth-child(2) { background: var(--teal); color: #023047; }
+.reel:nth-child(3) { background: var(--flame); color: #023047; }
 .reel.spin { animation: reel .09s linear infinite; }
 @keyframes reel { 0% { transform: translateY(-3px); filter: blur(1px); } 50% { transform: translateY(3px); } 100% { transform: translateY(-3px); filter: blur(1px); } }
 @media (prefers-reduced-motion: reduce) { .reel.spin { animation: none; opacity: .6; } }
@@ -215,8 +220,8 @@ footer a { color: inherit; }
   radial-gradient(circle, var(--toner) 5px, transparent 6px) 50% 50% / 30px 30px no-repeat,
   radial-gradient(circle, var(--toner) 5px, transparent 6px) 100% 50% / 30px 30px no-repeat,
   linear-gradient(var(--toner), var(--toner)) 50% 50% / calc(100% - 30px) 3px no-repeat; }
-.dial-r::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; background: var(--lime); border: 3px solid var(--toner); box-shadow: 3px 3px 0 var(--grape); transform: rotate(45deg) scale(.82); }
-.dial-r::-moz-range-thumb { width: 24px; height: 24px; border-radius: 0; background: var(--lime); border: 3px solid var(--toner); box-shadow: 3px 3px 0 var(--grape); transform: rotate(45deg); }
+.dial-r::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; background: var(--lime); border: 3px solid var(--toner); box-shadow: 3px 3px 0 var(--flame); transform: rotate(45deg) scale(.82); }
+.dial-r::-moz-range-thumb { width: 24px; height: 24px; border-radius: 0; background: var(--lime); border: 3px solid var(--toner); box-shadow: 3px 3px 0 var(--flame); transform: rotate(45deg); }
 .dial-r:focus-visible { outline: 2px dashed var(--grape); outline-offset: 4px; }
 .dial-l { display: grid; grid-template-columns: repeat(3, 1fr); }
 .dial-l button { font: 700 .82rem/1 var(--type); letter-spacing: .06em; text-transform: uppercase; background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; text-align: center; }

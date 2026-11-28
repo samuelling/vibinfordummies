@@ -32,7 +32,7 @@ Done when: you are in an empty or nearly empty folder they chose.
 
 Goal: something silly and visible in under five minutes.
 
-Build one self-contained HTML file, no libraries, no build step, and open it in their browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux). The default is `blob.html`: a purple jelly blob with googly eyes that follow the pointer, wobble when poked, and squeak (WebAudio, no sound files), with sliders for wobble, number of eyes, size and squeak pitch. Make it work with touch as well as a mouse. If they would rather have something else, ask what they can picture (a rude magic 8-ball, a keyboard drum pad, a cat that walks across the screen) and build that. A reference version is at https://linglab.org/vibinfordummies/kit/first-toy.html, but write theirs fresh.
+Build one self-contained HTML file, no libraries, no build step, and open it in their browser (`open` on macOS, `start` on Windows, `xdg-open` on Linux). The default is `blob.html`: a blue jelly blob with googly eyes that follow the pointer, wobble when poked, and squeak (WebAudio, no sound files), with sliders for wobble, number of eyes, size and squeak pitch. Make it work with touch as well as a mouse. If they would rather have something else, ask what they can picture (a rude magic 8-ball, a keyboard drum pad, a cat that walks across the screen) and build that. A reference version is at https://linglab.org/vibinfordummies/kit/first-toy.html, but write theirs fresh.
 
 Mention that browsers stay silent until the page has been clicked or tapped once.
 
