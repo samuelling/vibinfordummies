@@ -80,6 +80,34 @@
     });
   }
 
+  // ---- how much talking: a notched slider, verbose · short · TL;DR ----
+  var LEVELS = ['verbose', 'short', 'tldr'], NAMES = ['Verbose', 'Short', 'TL;DR'];
+  var dials = document.querySelectorAll('.dial');
+  function anchor() {
+    // the thing at the top of the screen, so changing level doesn't throw you somewhere else
+    var best = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.mast, main section[id]'), function (el) {
+      var r = el.getBoundingClientRect(); if (r.height && r.top <= 80 && r.bottom > 80) best = el;
+    });
+    return best;
+  }
+  function setLevel(i, keep) {
+    i = Math.max(0, Math.min(2, +i || 0));
+    var a = keep ? anchor() : null, before = a ? a.getBoundingClientRect().top : 0;
+    document.body.dataset.say = LEVELS[i];
+    try { localStorage.setItem('vibinfordummies.say', LEVELS[i]); } catch (e) { /* fine */ }
+    Array.prototype.forEach.call(dials, function (d) {
+      var r = d.querySelector('.dial-r'); r.value = i; r.setAttribute('aria-valuetext', NAMES[i]);
+      Array.prototype.forEach.call(d.querySelectorAll('[data-to]'), function (b) { b.setAttribute('aria-pressed', +b.dataset.to === i ? 'true' : 'false'); });
+    });
+    if (a) window.scrollBy(0, a.getBoundingClientRect().top - before);
+  }
+  Array.prototype.forEach.call(dials, function (d) {
+    d.querySelector('.dial-r').addEventListener('input', function (e) { setLevel(e.target.value, true); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-to]'), function (b) { b.addEventListener('click', function () { setLevel(b.dataset.to, true); }); });
+  });
+  setLevel(Math.max(0, LEVELS.indexOf(document.body.dataset.say)), false);
+
   // ---- you are here ----
   var links = {}, toc = document.querySelector('.toc ol');
   Array.prototype.forEach.call(document.querySelectorAll('.toc a'), function (a) { links[a.getAttribute('href').slice(1)] = a; });

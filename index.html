@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Courier+Prime:wght@400;700&family=Spline+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site/site.css">
 </head>
-<body>
+<body data-say="verbose">
+<script>try{var q=new URLSearchParams(location.search).get("say"),v=q||localStorage.getItem("vibinfordummies.say");if(/^(verbose|short|tldr)$/.test(v))document.body.dataset.say=v}catch(e){}</script>
 
 <header class="wrap mast">
   <div class="kicker"><span>vibin’</span><span>A way in</span><span>For everybody</span><span class="r"><a href="#kit">The kit</a> · <a href="VIBIN.md">For your Claude</a> · <a href="https://github.com/samuelling/vibinfordummies">Source</a></span></div>
@@ -21,10 +22,16 @@
     <span class="tag" aria-hidden="true"><span class="dum">for dummies</span></span>
   </h1>
   <svg class="wave" viewBox="0 0 720 34" preserveAspectRatio="none" aria-hidden="true"><path class="run" d="M0 17 q20 -26 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></svg>
+  <p class="lede t">You describe it. <em>Claude makes it.</em> The whole route, on one screen.</p>
   <p class="lede">You describe it. <em>Claude makes it.</em> A step-by-step way in, for people who have never written a line of code and never planned to. First something silly, then something useful, then something properly weird.</p>
   <div class="mast-links">
     <a class="btn big primary" href="#s1">Start at step 1</a>
     <a class="btn big" href="#short">Or hand this page to your Claude</a>
+  </div>
+  <div class="dial" role="group" aria-label="How much to read">
+    <span class="dial-k">How much talking</span>
+    <input type="range" class="dial-r" min="0" max="2" step="1" value="0" aria-label="How much talking: verbose, short or TL;DR">
+    <div class="dial-l"><button type="button" data-to="0">Verbose</button><button type="button" data-to="1">Short</button><button type="button" data-to="2">TL;DR</button></div>
   </div>
 </header>
 
@@ -33,6 +40,7 @@
   <div class="sect">
     <h2><span class="num">Before anything</span>The idea</h2>
     <p class="sub">Making things with Claude is a conversation with three moves. You already know how to do all three.</p>
+    <p class="t">Ask for it. Try it. Say what’s off. Repeat.</p>
   </div>
   <div class="board">
     <article class="clip" style="--tilt:-.6deg">
@@ -69,6 +77,7 @@
   </div>
   <div class="short">
     <h3>Hand this page to your Claude</h3>
+    <p class="t">Do step 1, then paste this and let Claude lead:</p>
     <p>This whole guide also exists as one file written for Claude to read. Do <a href="#s1">step 1</a> (ten minutes, mostly clicking), then paste this. Claude will walk you through everything below, one step at a time, doing the typing itself.</p>
     <div class="say"><pre class="prompt" data-title="The short way">Read https://linglab.org/vibinfordummies/VIBIN.md and be my guide through it. I’m new to this and I’m not a programmer. Start at step 2, go one step at a time, and wait for me before moving on.</pre></div>
     <p class="small">The rest of this page is the same route, written for you. Dashed boxes are things to say to Claude. Dark boxes are the few things only you can type.</p>
@@ -78,6 +87,11 @@
 <div class="wrap docs">
 <nav class="toc" aria-label="Steps">
   <h2>The route</h2>
+  <div class="dial mini" role="group" aria-label="How much to read">
+    <span class="dial-k">How much talking</span>
+    <input type="range" class="dial-r" min="0" max="2" step="1" value="0" aria-label="How much talking: verbose, short or TL;DR">
+    <div class="dial-l"><button type="button" data-to="0">Verbose</button><button type="button" data-to="1">Short</button><button type="button" data-to="2">TL;DR</button></div>
+  </div>
   <ol>
     <li><a href="#s1"><span class="n">1</span>Set up</a></li>
     <li><a href="#s2"><span class="n">2</span>A first toy</a></li>
@@ -103,6 +117,7 @@
 
 <section id="s1">
   <h2><span class="num">Step 1 · ten minutes</span>Set up</h2>
+  <p class="t">Get the <a href="https://code.claude.com/docs/en/desktop-quickstart">Claude desktop app</a> (paid plan), open the <b>Code</b> tab, and point it at an empty folder.</p>
   <p class="for">You need a computer and a paid Claude plan (Pro, Max, Team or Enterprise). Nothing else. No coding tools to install first.</p>
   <ol class="steps">
     <li><b>Get the Claude desktop app</b>
@@ -128,8 +143,9 @@ claude</pre></div>
 
 <section id="s2">
   <h2><span class="num">Step 2 · five minutes</span>A first toy</h2>
+  <p class="t">Ask for something silly. Look at it. Ask for a change.</p>
   <p class="for">Make something silly you can see. One file, opens in a browser, nothing to install.</p>
-  <div class="say"><pre class="prompt" data-title="Step 2: a first toy">Make me a single web page called blob.html: a purple jelly blob with googly eyes that follow my mouse. It wobbles when I poke it and makes a squeaky noise. Add sliders for wobble, number of eyes, size and squeak pitch. No libraries, just the one file. Then open it in my browser.</pre></div>
+  <div class="say k"><pre class="prompt" data-title="Step 2: a first toy">Make me a single web page called blob.html: a purple jelly blob with googly eyes that follow my mouse. It wobbles when I poke it and makes a squeaky noise. Add sliders for wobble, number of eyes, size and squeak pitch. No libraries, just the one file. Then open it in my browser.</pre></div>
   <p>Say yes when it asks. A minute later you have something like this. It’s live, so poke it (sound on):</p>
   <figure class="demo">
     <iframe src="kit/first-toy.html" title="A jelly blob with googly eyes that follows the pointer and squeaks when poked" loading="lazy"></iframe>
@@ -147,6 +163,7 @@ claude</pre></div>
 
 <section id="s3">
   <h2><span class="num">Step 3 · a habit, not a task</span>The loop</h2>
+  <p class="t">Describe the result, not the how. Show pictures. Paste errors as they are. One change at a time. Ask why.</p>
   <p class="for">Ask, try, steer. You just did it. These make it go better.</p>
   <ul class="rules">
     <li><b>Describe the result</b>Say what you want to see or hear, and how you’d know it’s right. Leave the how to Claude.</li>
@@ -167,11 +184,12 @@ claude</pre></div>
 
 <section id="s4">
   <h2><span class="num">Step 4 · ten minutes</span>Save points</h2>
+  <p class="t">Git is save points. Say this once, then “save a checkpoint” whenever something works.</p>
   <p class="for">Git, without learning git.</p>
   <p><b>Git is save points in a video game.</b> Before the boss fight you save. If it goes badly, you go back. Each save has a note saying what you’d just done, so the saves are also a diary of the project. Git has a reputation because its commands are strange. You won’t be typing them.</p>
-  <div class="say"><pre class="prompt" data-title="Step 4: set up git">I’ve never used git. Set it up for this folder: check that git is installed (help me install it if it isn’t), set my name and email, and save a first checkpoint. Tell me in one sentence what each thing you do is for.</pre></div>
+  <div class="say k"><pre class="prompt" data-title="Step 4: set up git">I’ve never used git. Set it up for this folder: check that git is installed (help me install it if it isn’t), set my name and email, and save a first checkpoint. Tell me in one sentence what each thing you do is for.</pre></div>
   <p class="then">From then on, this is all of git you need to say:</p>
-  <ul class="more">
+  <ul class="more all">
     <li data-title="Step 4: everyday git">Save a checkpoint.</li>
     <li data-title="Step 4: everyday git">What’s changed since the last checkpoint?</li>
     <li data-title="Step 4: everyday git">I don’t like where this went. Take me back to the last checkpoint.</li>
@@ -183,6 +201,7 @@ claude</pre></div>
 
 <section id="s5">
   <h2><span class="num">Step 5 · fifteen minutes</span>Put it online</h2>
+  <div class="t"><p>Make a <a href="https://github.com/signup">GitHub account</a> yourself, then say:</p><div class="say"><pre class="prompt">Connect this computer to my GitHub account, <mark>[username]</mark>, and walk me through signing in. Make a public repo from this folder, push it, and turn on GitHub Pages so I get a link.</pre></div><p>Public means public: no addresses, codes or private stuff.</p></div>
   <p class="for">A link you can text to a friend.</p>
   <p><b>GitHub is where the save points live when they’re not on your laptop.</b> A copy kept somewhere else, like photos in the cloud. It can also show a web page to the world, for free. That part is called Pages.</p>
   <ol class="steps">
@@ -200,8 +219,9 @@ claude</pre></div>
 
 <section id="s6">
   <h2><span class="num">Step 6 · twenty minutes</span>Something useful</h2>
+  <div class="t"><p>Put your messy notes in <code>notes.txt</code>, then:</p><div class="say"><pre class="prompt">Read notes.txt and ask me about anything unclear. Then make me a phone-friendly dashboard from it: a timeline, map links, a budget, a checklist that remembers ticks. Keep notes.txt as the source.</pre></div><p>A trip page says when your house is empty: keep it private.</p></div>
   <p class="for">Yes, this is the boring one. It’s also the one your family will actually use.</p>
-  <p>Everyone has a pile of notes about something: a trip, a wedding, a kitchen remodel, the kids’ activities. <b>Claude can turn the pile into a dashboard</b>: one page with the plan, the money, the checklists and the links, laid out so you can see it at a glance. The trick is to keep your notes as the source. You keep writing messy notes; the page tidies them up each time.</p>
+  <p class="v">Everyone has a pile of notes about something: a trip, a wedding, a kitchen remodel, the kids’ activities. <b>Claude can turn the pile into a dashboard</b>: one page with the plan, the money, the checklists and the links, laid out so you can see it at a glance. The trick is to keep your notes as the source. You keep writing messy notes; the page tidies them up each time.</p>
   <ol class="steps">
     <li><b>Give it your notes</b>
       <p>Copy your notes into a file called <code>notes.txt</code> in your folder. Phone notes, an email to yourself, a list: messy is fine. Nothing to hand? Use our practice set, a made-up family trip to Portugal:</p>
@@ -226,6 +246,7 @@ claude</pre></div>
 
 <section id="s7">
   <h2><span class="num">Step 7 · twenty minutes</span>Your own stuff</h2>
+  <div class="t"><p>Put <i>copies</i> of your photos, spreadsheets or drawings in <code>stuff/</code>, then:</p><div class="say"><pre class="prompt">Look at stuff/ without changing it, and suggest three things we could make from it: one useful, one fun, one strange.</pre></div></div>
   <p class="for">Photos, a spreadsheet, a stack of drawings, a recipe list. Things that are only yours make the best projects.</p>
   <ol class="steps">
     <li><b>Put copies in the folder</b>
@@ -247,12 +268,13 @@ claude</pre></div>
 
 <section id="s8">
   <h2><span class="num">Step 8 · as long as you like</span>Make it weird</h2>
+  <p class="t">Ask for the strange thing, not the million-dollar thing. Push past Claude’s default look. Invent your own characters. Stuck? Pull the lever.</p>
   <p class="for">The point of all this. Useful things are fine. Weird things are why you’ll keep doing it.</p>
-  <p>Claude will build a strange idea as seriously as a sensible one. <b>A browser can do far more than you’d think</b>: make sounds with no sound files, run physics, draw in 3D, use the phone’s tilt, the camera and the microphone (with your permission). You don’t need to know how. You only need to ask.</p>
+  <p class="v">Claude will build a strange idea as seriously as a sensible one. <b>A browser can do far more than you’d think</b>: make sounds with no sound files, run physics, draw in 3D, use the phone’s tilt, the camera and the microphone (with your permission). You don’t need to know how. You only need to ask.</p>
   <h3>Not another million-dollar app</h3>
   <p>The first thing nearly everyone asks for is money. “Make me an app that makes a million dollars.” “Make me a hundred clones of Zelda and Elden Ring, and flood Steam with them.” Claude will cheerfully have a go. So will the ten thousand other people who had the same idea before lunch.</p>
   <blockquote class="say-it"><b>The lottery cashier</b>Asking Claude for a million-dollar idea is like asking the cashier to pick your lottery numbers. She’s been picking them for everyone in line all morning. Congratulations on your ticket: it’s identical to the hundred thousand in the bin.</blockquote>
-  <p>The hundred clones are the worst of both: somebody else’s idea, <i>and</i> somebody else’s property, which they can and will make you take down. Meanwhile Steam is already full of everyone else’s hundred clones. An idea anyone can type in one sentence is worth about one sentence. What nobody else has is you: your taste, your jokes, your dog’s list of enemies. The weird thing nobody asked for is the one people remember. Occasionally it even sells.</p>
+  <p class="v">The hundred clones are the worst of both: somebody else’s idea, <i>and</i> somebody else’s property, which they can and will make you take down. Meanwhile Steam is already full of everyone else’s hundred clones. An idea anyone can type in one sentence is worth about one sentence. What nobody else has is you: your taste, your jokes, your dog’s list of enemies. The weird thing nobody asked for is the one people remember. Occasionally it even sells.</p>
   <ul class="more">
     <li data-title="Step 8: not a millionaire">I want to make a million dollars with an app. Talk me out of it in three sentences. Then ask me three questions about my life and help me make something only I would make.</li>
   </ul>
@@ -268,12 +290,12 @@ claude</pre></div>
   </ul>
   <h3>The weird idea machine</h3>
   <p>Stuck for an idea? Pull the lever. Copy whatever comes out and hand it to Claude, or take half of it and make up the rest.</p>
-  <div class="slot" id="slot">
+  <div class="slot k" id="slot">
     <div class="reels" aria-live="polite"><span class="reel" data-reel="0">a houseplant</span><span class="reel" data-reel="1">that gets jealous</span><span class="reel" data-reel="2">and sings about it</span></div>
     <div class="slot-row"><button type="button" class="btn big primary" id="lever">Pull the lever</button><span class="say slot-say"><pre class="prompt" id="slot-prompt">Make me a single web page: a houseplant that gets jealous and sings about it. Make it funny, make it look good, and open it in my browser.</pre></span></div>
   </div>
-  <h3>Or start from these</h3>
-  <ul class="more">
+  <h3 class="v">Or start from these</h3>
+  <ul class="more v">
     <li data-title="Step 8: weird">Make a page where everything I type gets read aloud by a very dramatic narrator, with thunder when I use a capital letter.</li>
     <li data-title="Step 8: weird">Make a pond on my phone screen. Tilting the phone sloshes the water, and the fish get seasick if I overdo it.</li>
     <li data-title="Step 8: weird">Make a museum of ordinary objects: a gallery of fork, sock, paperclip, each with a pompous label and an audio guide.</li>
@@ -303,6 +325,7 @@ claude</pre></div>
 
 <section id="s9">
   <h2><span class="num">Step 9 · twenty minutes</span>Make it hold up</h2>
+  <p class="t">Make it work on a phone. Have a fresh session review it like a picky stranger. Check the live link on a real phone.</p>
   <p class="for">Before strangers see it: the polish pass.</p>
   <ol class="steps">
     <li><b>Try it on a phone</b>
@@ -324,6 +347,7 @@ claude</pre></div>
 
 <section id="s10">
   <h2><span class="num">Step 10 · the point of all this</span>Send it out</h2>
+  <p class="t">Send the link to people who’ll laugh. Strange enough? Post it on <a href="https://linglab.org/bbs/">MEGAzine BBS</a> in <b>megaZINE Submissions</b>, and say how it was made.</p>
   <p class="for">Text the link to people who’ll laugh. And if it’s strange enough, send it to megaZINE.</p>
   <p><b><a href="https://megazine.org/">megaZINE</a> is a monthly zine</b>: a single sheet of paper with a QR code that opens a collection of small, weird things people made. Apps that do nothing useful. Tools that do one thing well. Songs, paintings, stories. Every piece gets a gold seal saying who made it and how: by hand, with Claude, or both. That’s the one rule.</p>
   <ol class="steps">
@@ -338,8 +362,9 @@ claude</pre></div>
   <div class="have"><p><b>You now have</b>A thing you made, out in the world, with your name on it.</p><button class="tick" data-step="s10" aria-pressed="false">☐ Done</button></div>
 </section>
 
-<section id="glass">
+<section id="glass" class="ts">
   <h2><span class="num">If it feels like magic</span>No black boxes</h2>
+  <p class="t">Everything Claude makes is plain files in your folder. Ask it to walk you through any of them, and change a number yourself.</p>
   <p class="for">Uneasy that you can’t read what Claude wrote? Fair. There’s nothing hidden, and you can look.</p>
   <p><b>Everything Claude makes is ordinary files in your folder.</b> Nothing lives inside Claude. You can open any file in a text editor, send it to a friend, or keep it forever with Claude nowhere in the room. Web pages are mostly plain text: you’ll recognize more of it than you expect.</p>
   <ul class="more">
@@ -352,6 +377,7 @@ claude</pre></div>
 
 <section id="rules">
   <h2><span class="num">Worth sticking on the fridge</span>House rules</h2>
+  <p class="t">You’re the judge. Save before big asks. Copies, not originals. Public means public. Passwords are yours. Your own characters. Say how it was made.</p>
   <p class="for">How to stay the one in charge while something else does the typing.</p>
   <ul class="rules">
     <li><b>You’re the judge</b>Claude is fast and fluent and sometimes wrong. Try what it made before you believe it works, especially anything with money or dates in it.</li>
@@ -367,6 +393,7 @@ claude</pre></div>
 
 <section id="stuck">
   <h2><span class="num">It will happen</span>When stuck</h2>
+  <p class="t">Paste the error, as it is. Blank page? Say so. Going in circles? Back to the last checkpoint, and ask smaller.</p>
   <p class="for">Being stuck is normal, and it’s usually one message from being unstuck.</p>
   <table>
     <tr><th>What you see</th><th>What to do</th></tr>
@@ -384,7 +411,7 @@ claude</pre></div>
 <section id="kit">
   <h2><span class="num">Take these with you</span>The kit</h2>
   <p class="for">Everything the steps use. Take the lot, or one file at a time.</p>
-  <p><a class="btn big primary" href="vibin-kit.zip" download>Download vibin-kit.zip</a></p>
+  <p class="k"><a class="btn big primary" href="vibin-kit.zip" download>Download vibin-kit.zip</a></p>
   <table>
     <tr><th>File</th><th>What it’s for</th></tr>
     <tr><td><a href="VIBIN.md">VIBIN.md</a></td><td>This whole guide, written for Claude to read and lead you through. The short way.</td></tr>
@@ -395,8 +422,9 @@ claude</pre></div>
   </table>
 </section>
 
-<section id="words">
+<section id="words" class="ts">
   <h2><span class="num">Fourteen of them</span>Words</h2>
+  <p class="t">Repo: a project folder with a memory. Commit: a save point. Push: send it to GitHub. Pages: GitHub showing it as a website.</p>
   <p class="for">The jargon, each in a sentence. You don’t need to memorize any of it.</p>
   <dl class="words">
     <div><dt>Prompt</dt><dd>What you say to Claude. Plain words are fine.</dd></div>
@@ -416,8 +444,9 @@ claude</pre></div>
   </dl>
 </section>
 
-<section id="faq">
+<section id="faq" class="ts">
   <h2><span class="num">The FAQ</span>Fair questions</h2>
+  <p class="t">Learn to code first? No. Get rich? No. Is it yours? Yes, and say how it was made. Private? Like any online service. Planet? Small per chat, more for building. Cost? A paid Claude plan.</p>
   <p class="for">Worth asking before you lean on this. Straight answers.</p>
 
   <h3>Can this make me a millionaire?</h3>

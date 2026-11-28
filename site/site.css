@@ -200,3 +200,53 @@ footer a { color: inherit; }
 .slot-row { display: grid; gap: 10px; }
 .slot-say { display: block; margin: 0; }
 @media (max-width: 560px) { .reels { grid-template-columns: 1fr; } .reel { min-height: 0; padding: 12px; } }
+
+/* ---- how much talking: verbose · short · TL;DR ---- */
+.dial { margin-top: 26px; max-width: 440px; display: grid; gap: 6px; }
+.dial-k { font: 700 .76rem/1 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--grape); }
+.dial-r { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 0; background: transparent; cursor: pointer; }
+.dial-r::-webkit-slider-runnable-track { height: 30px; background:
+  radial-gradient(circle, var(--toner) 5px, transparent 6px) 0 50% / 30px 30px no-repeat,
+  radial-gradient(circle, var(--toner) 5px, transparent 6px) 50% 50% / 30px 30px no-repeat,
+  radial-gradient(circle, var(--toner) 5px, transparent 6px) 100% 50% / 30px 30px no-repeat,
+  linear-gradient(var(--toner), var(--toner)) 50% 50% / calc(100% - 30px) 3px no-repeat; }
+.dial-r::-moz-range-track { height: 30px; background:
+  radial-gradient(circle, var(--toner) 5px, transparent 6px) 0 50% / 30px 30px no-repeat,
+  radial-gradient(circle, var(--toner) 5px, transparent 6px) 50% 50% / 30px 30px no-repeat,
+  radial-gradient(circle, var(--toner) 5px, transparent 6px) 100% 50% / 30px 30px no-repeat,
+  linear-gradient(var(--toner), var(--toner)) 50% 50% / calc(100% - 30px) 3px no-repeat; }
+.dial-r::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; background: var(--lime); border: 3px solid var(--toner); box-shadow: 3px 3px 0 var(--grape); transform: rotate(45deg) scale(.82); }
+.dial-r::-moz-range-thumb { width: 24px; height: 24px; border-radius: 0; background: var(--lime); border: 3px solid var(--toner); box-shadow: 3px 3px 0 var(--grape); transform: rotate(45deg); }
+.dial-r:focus-visible { outline: 2px dashed var(--grape); outline-offset: 4px; }
+.dial-l { display: grid; grid-template-columns: repeat(3, 1fr); }
+.dial-l button { font: 700 .82rem/1 var(--type); letter-spacing: .06em; text-transform: uppercase; background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; text-align: center; }
+.dial-l button:first-child { text-align: left; } .dial-l button:last-child { text-align: right; }
+.dial-l button[aria-pressed="true"] { color: var(--toner); text-decoration: underline 3px var(--lime); text-underline-offset: 4px; }
+.toc .dial.mini { margin: 0 0 16px; max-width: none; }
+.toc .dial.mini .dial-l button { font-size: .7rem; }
+@media (max-width: 860px) { .toc .dial.mini { display: none; } }
+
+.t { display: none; }
+body[data-say="tldr"] .t, body[data-say="short"] .ts .t { display: block; }
+.doc .t { font-size: 1.12rem; max-width: 62ch; }
+.doc div.t > p { margin: 0 0 10px; }
+.doc div.t > .say { margin: 0 0 12px; }
+body[data-say="tldr"] .doc section > :not(h2):not(.t):not(.k),
+body[data-say="short"] .doc section.ts > :not(h2):not(.t):not(.k) { display: none; }
+body[data-say="tldr"] .doc section { padding-bottom: 6px; }
+body[data-say="tldr"] .lede:not(.t),
+body[data-say="tldr"] #idea .sub,
+body[data-say="tldr"] #idea .board,
+body[data-say="tldr"] #idea .analogy,
+body[data-say="tldr"] .short > :not(h3):not(.say):not(.t) { display: none; }
+body[data-say="tldr"] #idea .t { font: 400 1.25rem/1.35 var(--body); margin: 8px 0 0; }
+body[data-say="short"] .analogy,
+body[data-say="short"] .note:not(.warn),
+body[data-say="short"] details,
+body[data-say="short"] figcaption,
+body[data-say="short"] .short .small,
+body[data-say="short"] .v,
+body[data-say="short"] ul.more:not(.all) > li:nth-child(n+2) { display: none; }
+body[data-say="short"] .rules:not(.claims) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+body[data-say="short"] .rules:not(.claims) li { font-size: 0; padding: 10px 12px; }
+body[data-say="short"] .rules:not(.claims) li b { margin: 0; font-size: 1.15rem; }
