@@ -93,6 +93,11 @@ Each block is one message. Send it, look at what comes back, then go on.
 > Make a chore wheel for the kids from this list. Spin it, it lands, it plays a fanfare.
 
 
+## Step 8: not a millionaire
+
+> I want to make a million dollars with an app. Talk me out of it in three sentences. Then ask me three questions about my life and help me make something only I would make.
+
+
 ## Step 8: weird
 
 > Make a page where everything I type gets read aloud by a very dramatic narrator, with thunder when I use a capital letter.

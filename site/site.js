@@ -63,6 +63,8 @@
     lever.addEventListener('click', function () {
       if (lever.disabled) return; lever.disabled = true;
       var final = R.map(pick), timers = [];
+      // now and then the machine lands on the one idea everybody has
+      if (Math.random() < 0.08) final = ['a million-dollar app', 'that ten thousand people asked for this morning', 'and it’s a to-do list'];
       Array.prototype.forEach.call(reels, function (el, i) {
         el.classList.add('spin');
         timers[i] = still ? null : setInterval(function () { el.textContent = pick(R[i]); }, 70);
