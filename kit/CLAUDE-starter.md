@@ -14,6 +14,7 @@
 ## This project
 - What it is: FILL IN (one or two sentences, like "a jelly blob that squeaks" or "a dashboard for our trip to X")
 - Who it's for: FILL IN (just me / my family / anyone with the link)
+- Who adds to it: FILL IN (just me / I write and others read / others add too). If others add, ask me who can add, who can delete and what stops junk before you build anything.
 - It must work on: FILL IN (my laptop / phones too)
 - Keep it to plain web pages that open in a browser, unless I ask for something else. One file is best while it's small.
 - Comment the code in plain words, so I can open a file and roughly follow it.
@@ -27,6 +28,7 @@
 - Save a checkpoint (commit) after each change that works, with a plain-words message.
 - Ask before pushing to GitHub. A public repo and its page can be seen by anyone.
 - Never put passwords, keys, booking codes, home addresses, passport numbers or anything private in the repo.
+- If a service gives you a key (Cloudflare, Apple, anything), keep it in that service's secret settings, never in the page or the repo, and tell me where it went.
 
 ## My stuff
 - My originals are read-only. Work on copies, and write new files somewhere new.

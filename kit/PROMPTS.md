@@ -144,6 +144,45 @@ Each block is one message. Send it, look at what comes back, then go on.
 > Help me write a submission for megaZINE about this project: a title, two or three sentences on what it is and why it’s strange, and how it was made (by me, with Claude). Keep it plain and a bit dry. Don’t name any brands, games or characters it reminds you of.
 
 
+## More than one: a shared list
+
+> I want a shared list my friends can add to without making accounts: [what goes on it]. Keep the page on GitHub Pages. Set up a small Cloudflare Worker with a database to keep the list, and walk me through signing in to Cloudflare; I’ll do the browser part. Before you build anything, ask me who can add, who can delete, and what stops strangers filling it with junk.
+
+
+## More than one: extras
+
+> Add a “download the list” button, so I can save a copy of everything now and then.
+
+> Show who added each thing and when, using the name they type in.
+
+> Make it live: when someone adds a thing, it appears on everyone’s screen without reloading.
+
+
+## Onto an iPhone: home screen
+
+> Make this page work well as a home-screen app on an iPhone: its own icon and name, full screen with no browser bars, and still working with no signal. Then tell me how to add it to my home screen.
+
+
+## Onto an iPhone: a real app
+
+> Turn this page into a real iPhone app in SwiftUI, in a new folder next to this one. Keep the look and the feel. Build it for the iPhone simulator and show me screenshots. Then tell me exactly what to click in Xcode to put it on my own phone, and I’ll do the clicking.
+
+
+## Onto an iPhone: TestFlight
+
+> Get this app ready for TestFlight: an app icon, a version number, and a short description of what to test. Then walk me through App Store Connect one screen at a time. I’ll do the sign-ins and the agreements.
+
+
+## Onto an iPhone: the listing
+
+> Draft my App Store listing: the name, a two-line description, five screenshots from the simulator, and a plain privacy policy that says exactly what this app keeps. Tell me which boxes they go in.
+
+
+## Onto an iPhone: rejected
+
+> Apple rejected the app. Here’s their message: [paste it]. What do they want, and what’s the smallest change that fixes it?
+
+
 ## No black boxes
 
 > Walk me through blob.html a few lines at a time. For each part: what it does, in plain words.

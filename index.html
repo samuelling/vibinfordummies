@@ -104,6 +104,8 @@
     <li><a href="#s9"><span class="n">9</span>Make it hold up</a></li>
     <li><a href="#s10"><span class="n">10</span>Send it out</a></li>
     <li class="gap" aria-hidden="true"></li>
+    <li><a href="#together"><span class="n">·</span>More than one</a></li>
+    <li><a href="#iphone"><span class="n">·</span>Onto an iPhone</a></li>
     <li><a href="#glass"><span class="n">·</span>No black boxes</a></li>
     <li><a href="#rules"><span class="n">·</span>House rules</a></li>
     <li><a href="#stuck"><span class="n">·</span>When stuck</a></li>
@@ -240,6 +242,7 @@ claude</pre></div>
     <li><b>Save a checkpoint</b>
       <p>You know how.</p></li>
   </ol>
+  <div class="note"><b>Ticks stay on that phone</b>The checklist remembers ticks in that browser only. Your partner’s phone has its own. To share one list, see <a href="#together">More than one</a>.</div>
   <div class="note warn"><b>Careful with the link</b>A trip dashboard says when your house is empty. Keep it on your laptop, use a private repo, or leave the dates and addresses off the public version. Booking codes and passport numbers never go in.</div>
   <div class="have"><p><b>You now have</b>A real tool for your real life, made from notes you already had.</p><button class="tick" data-step="s6" aria-pressed="false">☐ Done</button></div>
 </section>
@@ -362,6 +365,79 @@ claude</pre></div>
   <div class="have"><p><b>You now have</b>A thing you made, out in the world, with your name on it.</p><button class="tick" data-step="s10" aria-pressed="false">☐ Done</button></div>
 </section>
 
+<section id="together">
+  <h2><span class="num">Before you build a shared list</span>More than one</h2>
+  <div class="t"><p>A list friends add to needs one shared place for the data, not each person’s browser. A Claude artifact can be that place only if everyone has a Claude account and edit rights. For everyone else, keep your page on GitHub and have Claude add a small shared store, like Cloudflare. Decide who can add and who can delete first.</p></div>
+  <p class="for">A “things we like” list, a family chore board, a group vote. The page is the easy part. Where the data lives is the part people miss.</p>
+  <p><b>A shared list needs a fridge door.</b> On the fridge, everyone sees the same note and anyone can add to it. Most pages Claude makes keep things in the browser’s own memory instead: a note in your pocket. It’s on your phone, not your laptop, and not on your friend’s phone. So a common story goes: someone makes a lovely “things we like” list and texts the link. Everyone adds things. Nobody sees anyone else’s.</p>
+  <h3>How together is it?</h3>
+  <ul class="rules">
+    <li><b>Just me</b>The browser’s memory is fine. Your ticks stay on that phone. Nothing to set up.</li>
+    <li><b>I write, they read</b>Keep the list as a file in your repo. Say “add this to the list and push”, and everyone’s link updates. Friends text you suggestions. Free, and you already have it.</li>
+    <li><b>Everyone writes</b>Now you need a fridge: one place on the internet that keeps the list, and rules for who can add and who can delete.</li>
+    <li><b>Everyone, right now</b>Games, live votes, playing together: every screen changes as soon as anyone acts. A fridge plus a live line between screens. Ask for it by name.</li>
+  </ul>
+  <h3>Why not just send an artifact?</h3>
+  <p>In the Claude app, things Claude makes can show up as an <b>artifact</b>: a page kept in your Claude account, with a link you can share. Lovely for showing someone a thing. It can even be a shared list, if Claude builds it with shared storage. The catch is who gets to join in:</p>
+  <ul class="plain">
+    <li>To add anything, each person has to be signed in to Claude and be allowed to edit, not just view. Signed out, they can look but not add.</li>
+    <li>Saving data in an artifact needs a paid Claude plan for whoever builds it.</li>
+    <li>The list lives in your Claude account. Delete or unpublish the artifact and the list goes with it.</li>
+    <li>It stays inside Claude. Your own web address, a page strangers can add to, an email when someone adds a thing: those need your own page.</li>
+  </ul>
+  <p class="v">So: an artifact is a fine fridge for a group that all uses Claude, like a team at work. For friends, family or anyone with the link, build it the way this guide does, as your own page, and give it a fridge of its own.</p>
+  <h3>Your own page, with a fridge</h3>
+  <p>Your page stays on GitHub Pages, as in <a href="#s5">step 5</a>. Claude adds a small helper on the internet (a <b>server</b>) that keeps the list in a <b>database</b>: the fridge. Cloudflare is a good home for one. Its free plan handles 100,000 visits a day, far more than a friends’ list will see.</p>
+  <ol class="steps">
+    <li><b>Make a Cloudflare account</b>
+      <p>At <a href="https://dash.cloudflare.com/sign-up">cloudflare.com</a>. Yours to do: your name, your password. The free plan is plenty.</p></li>
+    <li><b>Say what you want, and let Claude ask</b>
+      <div class="say"><pre class="prompt" data-title="More than one: a shared list">I want a shared list my friends can add to without making accounts: <mark>[what goes on it]</mark>. Keep the page on GitHub Pages. Set up a small Cloudflare Worker with a database to keep the list, and walk me through signing in to Cloudflare; I’ll do the browser part. Before you build anything, ask me who can add, who can delete, and what stops strangers filling it with junk.</pre></div></li>
+    <li><b>Answer four questions</b>
+      <ul class="plain">
+        <li><b>Who can add?</b> Anyone with the link, or only people with a secret word you hand out? Links get forwarded.</li>
+        <li><b>Who can delete?</b> Usually only you. Otherwise one wrong tap empties the list.</li>
+        <li><b>What stops junk?</b> A box anyone can type in gets spam eventually. A secret word, a daily limit, and a way for you to hide entries.</li>
+        <li><b>What’s private?</b> Everyone who can open it sees what’s on it. No addresses, no phone numbers.</li>
+      </ul></li>
+    <li><b>Test it with two phones</b>
+      <p>Add something on one. It should show up on the other. Try to delete from the phone that shouldn’t be able to.</p>
+      <ul class="more">
+        <li data-title="More than one: extras">Add a “download the list” button, so I can save a copy of everything now and then.</li>
+        <li data-title="More than one: extras">Show who added each thing and when, using the name they type in.</li>
+        <li data-title="More than one: extras">Make it live: when someone adds a thing, it appears on everyone’s screen without reloading.</li>
+      </ul></li>
+  </ol>
+  <div class="note warn"><b>Keys stay off the page</b>When you sign Claude in to Cloudflare, it gets a key, like a house key. Keys never go in the page or the repo, because anyone can read those. Claude keeps them in Cloudflare’s locked settings. If you ever spot one in a file, say so.</div>
+  <div class="note"><b>No code at all?</b>A Google Form that fills a Google Sheet also works: anyone can add, nobody needs an account, and you tidy the sheet. Claude can make your page show what’s in the sheet.</div>
+  <div class="have"><p><b>You now have</b>A page several people can add to, a fridge that’s yours, and rules for who can do what.</p></div>
+</section>
+
+<section id="iphone">
+  <h2><span class="num">From a link to an app</span>Onto an iPhone</h2>
+  <div class="t"><p>Free and today: “Add to Home Screen” in Safari. A real app on your own phone: free, needs a Mac and Xcode. For friends and the App Store: Apple’s developer program, $99 a year, then TestFlight, then review. Claude writes and builds the app; you do the sign-ins and press Submit.</p></div>
+  <p class="for">Some things want to be an app: an icon on the home screen, sound with the screen off, the camera. There are four rungs. Most things only need the first.</p>
+  <ol class="steps">
+    <li><b>On the home screen (free, today)</b>
+      <p>Your page can already sit on an iPhone like an app. Open the link in Safari, tap Share, then <b>Add to Home Screen</b>. No Mac, no fee, no review.</p>
+      <div class="say"><pre class="prompt" data-title="Onto an iPhone: home screen">Make this page work well as a home-screen app on an iPhone: its own icon and name, full screen with no browser bars, and still working with no signal. Then tell me how to add it to my home screen.</pre></div></li>
+    <li><b>A real app, on your own phone (free, needs a Mac)</b>
+      <p>For the camera, sound in the background, or anything a web page can’t do. You need a Mac and Xcode, Apple’s free app-making app from the Mac App Store. Claude writes the app in Apple’s own language (Swift) and builds it. You sign in to Xcode with your Apple Account, plug in your phone, and say yes on the phone. Apps installed this way need reinstalling now and then.</p>
+      <div class="say"><pre class="prompt" data-title="Onto an iPhone: a real app">Turn this page into a real iPhone app in SwiftUI, in a new folder next to this one. Keep the look and the feel. Build it for the iPhone simulator and show me screenshots. Then tell me exactly what to click in Xcode to put it on my own phone, and I’ll do the clicking.</pre></div></li>
+    <li><b>Friends try it (TestFlight)</b>
+      <p>To hand the app to anyone else, join the <a href="https://developer.apple.com/programs/enroll/">Apple Developer Program</a>: $99 a year, in your legal name, with two-step sign-in on your Apple Account. Then <b>TestFlight</b>, Apple’s app for trying apps early, lets you invite people by email or with a link, up to 10,000 of them. Apple looks over your first build before outsiders get it.</p>
+      <div class="say"><pre class="prompt" data-title="Onto an iPhone: TestFlight">Get this app ready for TestFlight: an app icon, a version number, and a short description of what to test. Then walk me through App Store Connect one screen at a time. I’ll do the sign-ins and the agreements.</pre></div></li>
+    <li><b>The App Store</b>
+      <p>Same membership. You fill in a listing on Apple’s App Store Connect site: name, description, screenshots, an age rating, what data the app collects, and a link to a privacy policy, which every app needs. Then you press Submit and a person at Apple reviews it. Claude can draft all the words and make the screenshots.</p>
+      <ul class="more">
+        <li data-title="Onto an iPhone: the listing">Draft my App Store listing: the name, a two-line description, five screenshots from the simulator, and a plain privacy policy that says exactly what this app keeps. Tell me which boxes they go in.</li>
+        <li data-title="Onto an iPhone: rejected">Apple rejected the app. Here’s their message: <mark>[paste it]</mark>. What do they want, and what’s the smallest change that fixes it?</li>
+      </ul></li>
+  </ol>
+  <div class="note warn"><b>What Apple turns down</b>A website squeezed into an app: if it does nothing a web page can’t, keep it a web page. One more flashlight, timer, or sound-effects app, unless it’s really different. Copies of other people’s apps. And an app that uses the microphone, camera or your location has to say why, in a sentence people see when it asks. A rejection is normal: paste it to Claude, fix, resubmit.</div>
+  <div class="note"><b>Yours to do, every time</b>Paying Apple, signing in to Xcode and App Store Connect, accepting Apple’s agreements, and pressing Submit. Claude does the code, the builds, the screenshots and the words.</div>
+</section>
+
 <section id="glass" class="ts">
   <h2><span class="num">If it feels like magic</span>No black boxes</h2>
   <p class="t">Everything Claude makes is plain files in your folder. Ask it to walk you through any of them, and change a number yourself.</p>
@@ -377,14 +453,15 @@ claude</pre></div>
 
 <section id="rules">
   <h2><span class="num">Worth sticking on the fridge</span>House rules</h2>
-  <p class="t">You’re the judge. Save before big asks. Copies, not originals. Public means public. Passwords are yours. Your own characters. Say how it was made.</p>
+  <p class="t">You’re the judge. Save before big asks. Copies, not originals. Public means public. Passwords are yours. Shared needs a fridge. Your own characters. Say how it was made.</p>
   <p class="for">How to stay the one in charge while something else does the typing.</p>
   <ul class="rules">
     <li><b>You’re the judge</b>Claude is fast and fluent and sometimes wrong. Try what it made before you believe it works, especially anything with money or dates in it.</li>
     <li><b>Save before big asks</b>A checkpoint costs two seconds and makes every experiment free.</li>
     <li><b>Copies, not originals</b>Give Claude copies of your photos and files. Ask it to write new things somewhere new.</li>
     <li><b>Public means public</b>Assume everything in a public repo will be read by strangers. Private stuff stays private.</li>
-    <li><b>Passwords are yours</b>Never paste a password, a card number or a login code into Claude. You do the signing in; it does the rest.</li>
+    <li><b>Passwords are yours</b>Never paste a password, a card number or a login code into Claude. You do the signing in; it does the rest. Keys Claude is given never go in the page or the repo.</li>
+    <li><b>Shared needs a fridge</b>A list other people add to needs one place on the internet to live, and rules for who can add and who can delete. Decide those before you build.</li>
     <li><b>Make your own characters</b>No borrowed mascots, logos, songs or photos in things you share. Invent better ones.</li>
     <li><b>Say how it was made</b>“Me, with Claude” is a fine credit. Pretending you typed it all is not.</li>
     <li><b>A second pair of eyes</b>For anything that matters, open a fresh session and say: “Review this for mistakes. Assume there is one.”</li>
@@ -423,7 +500,7 @@ claude</pre></div>
 </section>
 
 <section id="words" class="ts">
-  <h2><span class="num">Fourteen of them</span>Words</h2>
+  <h2><span class="num">Eighteen of them</span>Words</h2>
   <p class="t">Repo: a project folder with a memory. Commit: a save point. Push: send it to GitHub. Pages: GitHub showing it as a website.</p>
   <p class="for">The jargon, each in a sentence. You don’t need to memorize any of it.</p>
   <dl class="words">
@@ -440,6 +517,10 @@ claude</pre></div>
     <div><dt>GitHub</dt><dd>A website that keeps a copy of your repo off your laptop.</dd></div>
     <div><dt>Push</dt><dd>Send your latest save points up to GitHub.</dd></div>
     <div><dt>Pages</dt><dd>GitHub showing a repo as a website, with a link you can share.</dd></div>
+    <div><dt>Artifact</dt><dd>A page Claude makes inside the Claude app, kept in your Claude account. Easy to show people; to add to it, they need a Claude account too.</dd></div>
+    <div><dt>Server</dt><dd>A computer on the internet that’s always on, doing a small job for your page, like keeping a shared list.</dd></div>
+    <div><dt>Database</dt><dd>Where a server keeps things. The fridge door everyone can read and write.</dd></div>
+    <div><dt>TestFlight</dt><dd>Apple’s app for letting friends try your iPhone app before it’s in the App Store.</dd></div>
     <div><dt>CLAUDE.md</dt><dd>A note in your folder that Claude reads every time it starts there. Your house rules.</dd></div>
   </dl>
 </section>

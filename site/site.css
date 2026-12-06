@@ -255,3 +255,9 @@ body[data-say="short"] ul.more:not(.all) > li:nth-child(n+2) { display: none; }
 body[data-say="short"] .rules:not(.claims) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; }
 body[data-say="short"] .rules:not(.claims) li { font-size: 0; padding: 10px 12px; }
 body[data-say="short"] .rules:not(.claims) li b { margin: 0; font-size: 1.15rem; }
+
+/* Plain bulleted lists inside sections (More than one, Onto an iPhone) */
+ul.plain { margin: 8px 0 12px; padding-left: 1.2em; display: grid; gap: 6px; max-width: 70ch; }
+ul.plain li { padding-left: 2px; }
+ul.plain li::marker { color: var(--grape); }
+.steps ul.plain { margin-top: 6px; }

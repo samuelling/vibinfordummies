@@ -86,7 +86,7 @@ Goal: a real tool for their real life, made from notes they already have. The de
 
 1. Ask what they have notes about: a trip, a wedding, a renovation, the kids’ activities. Ask them to put the notes in `notes.txt` in the folder (pasting from a phone or an email is fine). If they have none, download https://linglab.org/vibinfordummies/kit/trip-notes.txt as `notes.txt`: a made-up family trip to Portugal with fictional hotels and prices.
 2. Read `notes.txt` without changing it. Report back what you understood: dates, places, money, and anything unclear, missing or contradictory. Ask about those. Don’t guess dates or totals; ask.
-3. Build `dashboard.html` (or `index.html` if it will go online): a day-by-day timeline, a map link per place (plain `https://www.google.com/maps/search/?api=1&query=` links are fine), a running budget with the arithmetic shown, a packing checklist that remembers ticks in `localStorage`, and a list of things still to book. Phone-first layout. Keep `notes.txt` as the source: either read it at load time, or regenerate the page when they say “update the dashboard”. Explain which you chose.
+3. Build `dashboard.html` (or `index.html` if it will go online): a day-by-day timeline, a map link per place (plain `https://www.google.com/maps/search/?api=1&query=` links are fine), a running budget with the arithmetic shown, a packing checklist that remembers ticks in `localStorage` (tell them once that ticks stay on that one browser; if two people need one list, that is the “More than one” section below), and a list of things still to book. Phone-first layout. Keep `notes.txt` as the source: either read it at load time, or regenerate the page when they say “update the dashboard”. Explain which you chose.
 4. Check every total and date against the notes yourself, and tell them you did.
 5. Offer two or three extras in their words (a countdown, rainy-day swaps, a kids’ dinner vote).
 6. Commit.
@@ -153,13 +153,48 @@ megaZINE (https://megazine.org/) is a monthly zine: one sheet of paper with a QR
 
 Done when: they have sent it to at least one person, and, if they want, posted it.
 
+## If they want something other people add to
+
+A shared list, a chore board, a group vote, a game for several players. Page memory (`localStorage`) is per browser, so a list built that way looks shared and isn’t: everyone sees only their own entries. Before building anything, find out how “together” it is:
+
+- **Just them**: `localStorage` is fine.
+- **They write, others read**: keep the data as a file in the repo (JSON or the notes file) and update it on request, then push. No server.
+- **Everyone writes**: needs one shared store on the internet and rules. Ask four questions before building: who can add (anyone with the link, or only people with a shared secret word); who can delete (default: only the owner); what stops junk (a secret word, a rate limit per visitor per day, a way for the owner to hide entries, a length limit on every field); what is private (everything in the store is visible to anyone who can open the page).
+- **Everyone, right now**: the same, plus live updates (WebSockets; on Cloudflare, a Durable Object).
+
+**Artifacts.** If they ask why not just make a Claude artifact: an artifact can keep shared data, but only for people signed in to Claude who have been given edit rights; signed-out viewers can read, not write. Storage needs a paid plan for the builder, the data lives in their Claude account and goes if the artifact is deleted or unpublished, and it cannot sit at their own address or take entries from strangers. Good for a group that all uses Claude; not for friends and family in general. Say this plainly, without running artifacts down.
+
+**Default build for “everyone writes”:** keep the page on GitHub Pages and add a Cloudflare Worker with D1 (or KV for a simple list). They make the Cloudflare account themselves (the free plan is enough: 100,000 requests a day). Sign in with `npx wrangler login`, which opens their browser; they approve it.
+
+- Secrets (an admin word, any API key) go in Worker secrets (`npx wrangler secret put NAME`), never in the page, the repo or `wrangler.toml`. Add `.dev.vars` and `.wrangler/` to `.gitignore`. Tell them in a sentence where the key went.
+- Allow requests only from their Pages address (CORS), check and cap every field on the server, and rate-limit writes.
+- Treat everything a visitor typed as untrusted text: render it with `textContent`, never as HTML.
+- Owner-only delete or hide, checked on the server.
+- Add a “download the list” button (JSON or CSV), so their data is never stuck.
+- Test with two devices: add on one, see it on the other; try a delete from a device that shouldn’t be allowed.
+
+If they want no code at all, a Google Form feeding a Google Sheet also works, and the page can read the sheet’s published CSV.
+
+## If they want it on an iPhone
+
+Four rungs. Start them on the lowest one that does the job, and say what each costs.
+
+1. **Home screen, free.** Make the page installable: a web app manifest, `apple-touch-icon`, `apple-mobile-web-app-capable` and a theme colour, and a small service worker so it opens with no signal. They add it from Safari: Share, then Add to Home Screen.
+2. **A native app on their own phone, free.** Needs a Mac with Xcode (free, Mac App Store). Write it in SwiftUI in a new folder; build with `xcodebuild` for the simulator and show screenshots. They sign in to Xcode with their Apple Account, choose their team for signing, plug in the phone and approve Developer Mode on it. Without the paid program, apps on their own device need reinstalling every so often.
+3. **TestFlight, for friends.** Needs the Apple Developer Program ($99 a year, enrolled in their legal name, two-factor on their Apple Account); point them to https://developer.apple.com/programs/enroll/ and let them do it. Up to 10,000 external testers by email or public link; the first build goes through Apple’s beta review. Prepare the icon set, bundle ID, version and build number, then walk them through archiving in Xcode and App Store Connect one screen at a time.
+4. **The App Store.** A listing in App Store Connect: name, description, screenshots (make them from the simulator), age rating, the privacy questionnaire, and a privacy-policy link, which every app must have (offer to write a plain one and host it on their Pages site). Then they press Submit.
+
+What Apple rejects, so warn them early: an app that is just a website in a wrapper (if it does nothing a web page can’t, recommend rung 1); one more flashlight, timer or sound-effects app with nothing new; copies of other people’s apps. Any use of the microphone, camera, location or photos needs a plain usage description string, and don’t keep the microphone running in the background unless that is the point of the app. If they get rejected, read the message with them and make the smallest change that answers it.
+
+Theirs to do, always: enrolling and paying, every Apple sign-in and two-factor code, accepting agreements, and pressing Submit. Never ask for their Apple password.
+
 ## If they are uneasy about code they can’t read
 
 Don’t just reassure: make it inspectable. Offer to add plain-words comments throughout, to walk through a file a few lines at a time, or to point at the one number they could change themselves (a size, a colour, a speed), and let them change it, save, and reload. Remind them once that everything you made is an ordinary file in their folder. Nothing lives inside you.
 
 ## House rules to pass on
 
-Leave them with these, briefly: you’re the judge, so try it before believing it; save a checkpoint before big asks; copies, not originals; public means public; passwords and codes are yours alone; make your own characters; say how it was made; for anything that matters, ask a fresh session to look for mistakes.
+Leave them with these, briefly: you’re the judge, so try it before believing it; save a checkpoint before big asks; copies, not originals; public means public; passwords and codes are yours alone, and keys never go in the page or repo; a shared list needs a shared place to live and rules for who can add and delete; make your own characters; say how it was made; for anything that matters, ask a fresh session to look for mistakes.
 
 ## If they ask whether it’s cheating, or whether it’s theirs
 
